@@ -1,0 +1,603 @@
+@font-face {
+  font-family: Ubuntu-Bold;
+  src: url('./fonts/Ubuntu-Bold.ttf');
+}
+
+@font-face {
+  font-family: Ubuntu-Medium;
+  src: url('./fonts/Ubuntu-Medium.ttf');
+}
+
+@font-face {
+  font-family: Ubuntu;
+  src: url('./fonts/Ubuntu-Regular.ttf');
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-family: Ubuntu;
+}
+
+body,
+#root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  justify-content: center;
+}
+
+body {
+  background-color: hsl(206, 94%, 87%);
+}
+
+.labelChecked {
+  font-family: 'Ubuntu-medium';
+}
+
+.app {
+  height: 85%;
+  width: 900px;
+  display: flex;
+  padding: 0.5rem;
+  border-radius: 5px;
+  background-color: white;
+}
+
+.aside {
+  background-color: hsl(213, 96%, 18%);
+  background-image: url('bg-sidebar-desktop.svg');
+  background-position: center;
+  background-size: cover;
+  width: 30%;
+  border-radius: 5px;
+  padding: 2rem;
+}
+
+ul {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+li span {
+  color: hsl(206, 94%, 87%);
+}
+
+.bullet {
+  min-width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid hsl(206, 94%, 87%);
+}
+
+.bullet.active {
+  background-color: hsl(206, 94%, 87%);
+}
+
+.bullet.active span {
+  color: hsl(213, 96%, 18%);
+}
+
+.bullet span {
+  font-family: Ubuntu-bold;
+}
+
+.info {
+  display: block;
+  font-family: Ubuntu-bold;
+  text-transform: uppercase;
+  margin-top: 0.125rem;
+}
+
+.page {
+  padding: 2rem 5rem;
+  width: 100%;
+  position: relative;
+}
+
+.heading {
+  font-family: Ubuntu-bold;
+  color: hsl(213, 96%, 18%);
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.page span {
+  color: hsl(231, 11%, 63%);
+}
+
+form {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  color: hsl(213, 96%, 18%);
+  margin-bottom: 0.5rem;
+}
+
+form input {
+  margin-bottom: 1rem;
+  border: none;
+  box-shadow: 0px 0px 2px hsl(231, 11%, 63%);
+  padding: 0.5rem;
+  border-radius: 5px;
+}
+
+.empty {
+  border: 1px solid hsl(354, 84%, 57%);
+}
+
+form input:hover {
+  cursor: pointer;
+  border: 1px solid hsl(243, 100%, 62%);
+  color: hsl(213, 96%, 18%);
+  font-family: ubuntu-medium;
+}
+
+form input::placeholder {
+  font-family: Ubuntu-medium;
+  color: hsl(231, 11%, 63%);
+}
+
+form button,
+.forward {
+  background-color: hsl(213, 96%, 18%);
+  color: hsl(206, 94%, 87%);
+  border: none;
+  border-radius: 5px;
+  padding: 0.75rem 1rem;
+  align-self: self-end;
+  font-family: Ubuntu-medium;
+  cursor: pointer;
+}
+
+form .forward {
+  margin-top: 3rem;
+}
+
+form button:hover,
+.forward:hover {
+  background-color: hsl(243, 100%, 62%);
+}
+
+.back {
+  border: none;
+  background-color: transparent;
+  color: hsl(231, 11%, 63%);
+  cursor: pointer;
+}
+
+.back:hover {
+  color: hsl(213, 96%, 18%);
+  font-family: ubuntu-medium;
+}
+
+.plans {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.plans .active {
+  border: 1px solid hsl(243, 100%, 62%);
+  background-color: hsl(231, 100%, 99%);
+}
+
+.plan {
+  border: 1px solid hsl(229, 24%, 87%);
+  border-radius: 5px;
+  padding: 0.5rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.plan:hover {
+  border: 1px solid hsl(243, 100%, 62%);
+}
+
+.plan img {
+  margin-bottom: 2rem;
+}
+
+.plan p {
+  color: hsl(213, 96%, 18%);
+  font-family: ubuntu-medium;
+  margin-bottom: 0.5rem;
+}
+
+.plan span {
+  display: block;
+}
+
+.switch {
+  background-color: hsl(231, 100%, 99%);
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-radius: 10px;
+}
+
+.switch > div {
+  background-color: hsl(213, 96%, 18%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 30px;
+  padding: 0 0.5rem;
+}
+
+.switch input {
+  margin: 0;
+  border: none;
+  appearance: none;
+  outline: none;
+  border-radius: 50%;
+  transition: all 1s ease;
+  box-shadow: none;
+}
+
+.switch input:hover {
+  box-shadow: none;
+  border: none;
+}
+
+.switch input:checked {
+  background-color: white;
+}
+
+.switch input .active {
+  background-color: hsl(231, 100%, 99%);
+}
+
+.direction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* margin-top: 3rem; */
+  position: absolute;
+  bottom: 2rem;
+  width: 75%;
+}
+
+.forward {
+  margin-top: 0;
+}
+
+.options {
+  width: 400px;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.option {
+  padding: 1rem;
+  border: 1px solid hsl(229, 24%, 87%);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.option:hover {
+  border: 1px solid hsl(243, 100%, 62%);
+}
+
+.options .active {
+  border: 1px solid hsl(243, 100%, 62%);
+  background-color: hsl(231, 100%, 99%);
+}
+
+.option div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.option div p {
+  color: hsl(213, 96%, 18%);
+  font-family: ubuntu-medium;
+}
+
+.option div span {
+  display: block;
+  padding-top: 0.5rem;
+}
+
+.option > span {
+  color: hsl(243, 100%, 62%);
+}
+
+.summary {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 5px;
+  background-color: hsl(231, 100%, 99%);
+}
+
+.subType {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid hsl(229, 24%, 87%);
+}
+
+.subType p {
+  font-family: ubuntu-bold;
+  color: hsl(213, 96%, 18%);
+}
+
+.subType button {
+  border: none;
+  background-color: transparent;
+  text-decoration: underline;
+  margin-top: 0.25rem;
+  color: hsl(231, 11%, 63%);
+  cursor: pointer;
+}
+
+.subType button:hover {
+  color: hsl(243, 100%, 62%);
+}
+
+.calculation {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.calculation p {
+  color: hsl(231, 11%, 63%);
+  display: flex;
+  justify-content: space-between;
+}
+
+.calculation span {
+  color: hsl(213, 96%, 18%);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1rem 0;
+  color: hsl(231, 11%, 63%);
+}
+
+.total span {
+  color: hsl(243, 100%, 62%);
+  font-family: ubuntu-bold;
+  font-size: 1.5rem;
+}
+
+.finish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  /* width: 100%; */
+  padding: 0 13%;
+}
+
+.finish img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 2rem;
+}
+
+.text {
+  color: hsl(231, 11%, 63%);
+  line-height: 1.5;
+}
+
+.page span.yearly {
+  margin-top: 0.25rem;
+  color: hsl(213, 96%, 18%);
+  font-family: Ubuntu-medium;
+}
+
+@media only screen and (max-width: 375px) {
+  body,
+  #root {
+    flex-direction: column;
+    height: 0;
+    width: 100%;
+  }
+
+  .app {
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    padding: 0;
+    position: relative;
+  }
+
+  .aside {
+    background-image: url('bg-sidebar-mobile.svg');
+    width: 100%;
+    border-radius: 0;
+    padding: 2rem;
+    min-height: 200px;
+    position: absolute;
+  }
+
+  ul {
+    flex-direction: row;
+  }
+
+  li span {
+    display: none;
+  }
+
+  ul {
+    justify-content: center;
+    gap: 0;
+  }
+
+  .bullet span {
+    display: block;
+    font-size: 0.75rem;
+  }
+
+  .bullet {
+    min-width: 25px;
+    height: 25px;
+    border: 1px solid hsl(206, 94%, 87%);
+  }
+
+  .info {
+    display: none;
+  }
+
+  .page {
+    padding: 2rem 1rem;
+    width: 90%;
+    margin: 0 1rem;
+    background-color: white;
+    border-radius: 10px;
+    position: absolute;
+    top: 7rem;
+  }
+
+  .heading {
+    font-size: 1.25rem;
+  }
+
+  form .forward {
+    position: absolute;
+    bottom: -3rem;
+  }
+
+  .plans {
+    display: flex;
+    margin-top: 1rem;
+    flex-direction: column;
+  }
+
+  .plan {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.75rem;
+  }
+
+  .plan img {
+    margin-bottom: 0;
+  }
+
+  .direction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0;
+    position: absolute;
+    bottom: -3rem;
+    width: 90%;
+  }
+
+  .forward {
+    margin-top: 0;
+  }
+
+  .option {
+    padding: 0.75rem;
+  }
+
+  .option div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .option div p {
+    font-size: 0.9rem;
+    font-family: ubuntu-bold;
+  }
+
+  .option div span {
+    font-size: 0.8rem;
+  }
+
+  .option > span {
+    font-size: 0.75rem;
+  }
+
+  .subType p {
+    font-size: 0.8rem;
+  }
+
+  .subType button {
+    font-size: 0.8rem;
+  }
+
+  .calculation p {
+    font-size: 0.8rem;
+  }
+
+  .calculation span {
+    font-size: 0.8rem;
+  }
+
+  .total span {
+    color: hsl(243, 100%, 62%);
+    font-family: ubuntu-bold;
+    font-size: 1rem;
+  }
+
+  .finish {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    width: 90%;
+    padding: 0;
+    position: absolute;
+    top: 5rem;
+    left: 5%;
+    padding: 3rem 1rem;
+    border-radius: 10px;
+  }
+
+  .text {
+    color: hsl(231, 11%, 63%);
+    line-height: 1.5;
+    font-size: 0.85rem;
+    width: 85%;
+  }
+
+  .page span.yearly {
+    font-size: 0.8rem;
+  }
+}
